@@ -827,11 +827,16 @@ def call_youtube_api(client, api, data):
     client_params = INNERTUBE_CLIENTS[client]
     context = client_params['INNERTUBE_CONTEXT']
     key = client_params['INNERTUBE_API_KEY']
-    host = client_params.get('INNERTUBE_HOST') or 'www.youtube.com'
+    if settings.use_companion:
+        connect_proto = 'http://'
+        host = settings.companion_host + ':' + str(settings.companion_port) + settings.companion_base_path
+    else:
+        connect_proto = 'https://'
+        host = client_params.get('INNERTUBE_HOST') or 'www.youtube.com'
     user_agent = context['client'].get('userAgent') or mobile_user_agent
     visitor_data = get_visitor_data()
 
-    url = 'https://' + host + '/youtubei/v1/' + api + '?key=' + key
+    url = connect_proto + host + '/youtubei/v1/' + api + '?key=' + key
     if visitor_data:
         context['client'].update({'visitorData': visitor_data})
     data['context'] = context
@@ -840,6 +845,8 @@ def call_youtube_api(client, api, data):
     headers = (('Content-Type', 'application/json'),('User-Agent', user_agent))
     if visitor_data:
         headers = ( *headers, ('X-Goog-Visitor-Id', visitor_data ))
+    if settings.use_companion:
+        headers = ( *headers, ('Authorization', f'Bearer {settings.companion_secret}'))
     response = fetch_url(
         url, data=data, headers=headers,
         debug_name='youtubei_' + api + '_' + client,
