@@ -62,6 +62,41 @@ For security reasons, enabling this is not recommended.''',
         'category': 'network',
     }),
 
+    ('use_companion', {
+        'type': bool,
+        'default': False,
+        'comment': 'Use invidious-companion to extract player data',
+        'category': 'network',
+        }),
+
+    ('companion_host', {
+        'type': str,
+        'default': '127.0.0.1',
+        'comment': 'invidious-companion host',
+        'category': 'network',
+        }),
+
+    ('companion_port', {
+        'type': int,
+        'default': 8282,
+        'comment': 'invidious-companion port',
+        'category': 'network',
+        }),
+
+    ('companion_base_path', {
+        'type': str,
+        'default': '/companion',
+        'comment': 'invidious-companion base path',
+        'category': 'network',
+        }),
+
+    ('companion_secret', {
+        'type': str,
+        'default': '',
+        'comment': 'invidious-companion secret',
+        'category': 'network',
+        }),
+
     ('subtitles_mode', {
         'type': int,
         'default': 0,
