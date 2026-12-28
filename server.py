@@ -78,7 +78,11 @@ def proxy_site(env, start_response, video=False):
             params = urllib.parse.parse_qs(env['QUERY_STRING'])
             params_use_tor = int(params.get('use_tor', '0')[0])
             use_tor = (settings.route_tor == 2) or params_use_tor
-            response, cleanup_func = util.fetch_url_response(url, send_headers,
+            if settings.use_ytproxy:
+                vid_url = util.create_ytproxy_url(url)
+            else:
+                vid_url = url
+            response, cleanup_func = util.fetch_url_response(vid_url, send_headers,
                                                              use_tor=use_tor,
                                                              max_redirects=10)
         else:
