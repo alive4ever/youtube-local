@@ -97,6 +97,34 @@ For security reasons, enabling this is not recommended.''',
         'category': 'network',
         }),
 
+    ('use_ytproxy', {
+        'type': bool,
+        'default': False,
+        'comment': 'Proxy googlevideo requests via ytproxy/piped-proxy/companion',
+        'category': 'network',
+        }),
+
+    ('ytproxy_host', {
+        'type': str,
+        'default': '127.0.0.1',
+        'comment': 'ytproxy host',
+        'category': 'network',
+        }),
+
+    ('ytproxy_port', {
+        'type': int,
+        'default': 8282,
+        'comment': 'ytproxy port',
+        'category': 'network',
+        }),
+
+    ('ytproxy_base_path', {
+        'type': str,
+        'default': 'companion',
+        'comment': 'ytproxy base path. It is the same as companion base path for invidious-companion or empty string for piped-proxy/ytproxy',
+        'category': 'network',
+        }),
+
     ('subtitles_mode', {
         'type': int,
         'default': 0,
