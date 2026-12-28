@@ -853,3 +853,14 @@ def call_youtube_api(client, api, data):
         report_text='Fetched ' + client + ' youtubei ' + api
     ).decode('utf-8')
     return response
+
+def create_ytproxy_url(url):
+    parsed_url = urllib.parse.urlparse(url)
+    base_path = settings.ytproxy_base_path.strip('/')
+    path = '/'.join([base_path, parsed_url.path.lstrip('/')])
+    ytproxy_url = f'http://{settings.ytproxy_host}:{settings.ytproxy_port}/{path}'
+    if parsed_url.query:
+        ytproxy_url += f'?{parsed_url.query}&host={parsed_url.hostname}'
+    else:
+        ytproxy_url += f'?host={parsed_url.hostname}'
+    return ytproxy_url
